@@ -29,6 +29,7 @@
 #include <OrthancException.h>
 
 #include <list>
+#include <math.h>
 
 
 bool StructureSetGeometry::LookupProjectionIndex(size_t& index,
