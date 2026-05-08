@@ -20,5 +20,5 @@ authors:
 doi: "10.1145/3632047.3632051"
 license: "GPL-3.0-or-later"
 repository-code: "https://orthanc.uclouvain.be/hg/orthanc-stl/"
-version: "1.2"
-date-released: 2024-06-16
+version: "1.4"
+date-released: 2026-05-08
