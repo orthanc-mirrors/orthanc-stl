@@ -65,7 +65,7 @@ private:
   std::string& target_;
 
 public:
-  StoreResourceIntoString(std::string& target) :
+  explicit StoreResourceIntoString(std::string& target) :
     target_(target)
   {
   }
