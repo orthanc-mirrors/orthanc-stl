@@ -77,6 +77,7 @@ static const Orthanc::DicomTag DICOM_TAG_CREATOR_VERSION_UID(0x0008, 0x9123);
 static const char* const ORTHANC_STL_CREATOR_VERSION_UID_MAINLINE = "1.2.826.0.1.3680043.8.498.90514926286349109728701975613711986292";
 static const char* const ORTHANC_STL_CREATOR_VERSION_UID_1_1 = "1.2.826.0.1.3680043.8.498.13468660186379895313063577332103681503";
 static const char* const ORTHANC_STL_CREATOR_VERSION_UID_1_2 = "1.2.826.0.1.3680043.8.498.69380801008493335183088431949117714013";
+static const char* const ORTHANC_STL_CREATOR_VERSION_UID_1_4 = "1.2.826.0.1.3680043.8.498.94832241734526878947034468485882549546";
 
 static const char* const GetCreatorVersionUid(const std::string& version)
 {
@@ -92,9 +93,14 @@ static const char* const GetCreatorVersionUid(const std::string& version)
   {
     return ORTHANC_STL_CREATOR_VERSION_UID_1_2;
   }
+  else if (version == "1.4")
+  {
+    return ORTHANC_STL_CREATOR_VERSION_UID_1_4;
+  }
   else
   {
-    throw Orthanc::OrthancException(Orthanc::ErrorCode_InternalError);
+    throw Orthanc::OrthancException(Orthanc::ErrorCode_InternalError,
+                                    "Broken support for Nexus in release " + std::string(version) + " of the STL plugin");
   }
 }
 
@@ -103,6 +109,7 @@ static void FillOrthancExplorerCreatorVersionUid(std::map<std::string, std::stri
   dictionary["ORTHANC_STL_CREATOR_VERSION_UID_MAINLINE"] = ORTHANC_STL_CREATOR_VERSION_UID_MAINLINE;
   dictionary["ORTHANC_STL_CREATOR_VERSION_UID_1_1"] = ORTHANC_STL_CREATOR_VERSION_UID_1_1;
   dictionary["ORTHANC_STL_CREATOR_VERSION_UID_1_2"] = ORTHANC_STL_CREATOR_VERSION_UID_1_2;
+  dictionary["ORTHANC_STL_CREATOR_VERSION_UID_1_4"] = ORTHANC_STL_CREATOR_VERSION_UID_1_4;
 }
 
 #endif

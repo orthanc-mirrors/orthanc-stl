@@ -498,7 +498,8 @@ function AddOpenStlNexusButton(instanceId, id, parent) {
       success: function(creatorVersionUid) {
         if (creatorVersionUid == '${ORTHANC_STL_CREATOR_VERSION_UID_MAINLINE}' ||
             creatorVersionUid == '${ORTHANC_STL_CREATOR_VERSION_UID_1_1}' ||
-            creatorVersionUid == '${ORTHANC_STL_CREATOR_VERSION_UID_1_2}') {
+            creatorVersionUid == '${ORTHANC_STL_CREATOR_VERSION_UID_1_2}' ||
+            creatorVersionUid == '${ORTHANC_STL_CREATOR_VERSION_UID_1_4}') {
           var b = $('<a>')
               .attr('id', id)
               .attr('data-role', 'button')
